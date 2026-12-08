@@ -6,12 +6,12 @@
 
 .imageWrap {
   position: relative; 
-  height: 160px;
+  height: clamp(90px, 16vh, 160px);
 }
 
 .image {
   object-fit: contain;
-  animation: fadeIn 0.5s ease;
+  animation: planReveal 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
 }
 
 .switcher {
@@ -36,4 +36,15 @@
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes planReveal {
+  from {
+    clip-path: inset(0 100% 0 0); 
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);    
+    opacity: 1;
+  }
 }

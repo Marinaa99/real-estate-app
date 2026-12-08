@@ -10,7 +10,6 @@ export default function Header() {
 
       <div className={styles.right}>
         <nav className={styles.nav}>
-          <Link href="/properties">Properties</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </nav>

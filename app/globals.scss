@@ -1,4 +1,8 @@
-* {
+@use "./styles/variables" as *;
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -9,9 +13,11 @@ body {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #222222;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300;
+  background: $bg;
+  color: $text;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -20,6 +26,15 @@ a {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
 }

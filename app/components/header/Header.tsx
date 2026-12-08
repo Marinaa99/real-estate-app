@@ -4,20 +4,19 @@ import styles from "./Header.module.scss";
 export default function Header() {
   return (
     <header className={styles.header}>
-      <div className={styles.container}>
-        <Link href="/" className={styles.logo}>
-          Real estate
-        </Link>
+      <Link href="/" className={styles.logo}>
+        Cala Mira
+      </Link>
 
-        <nav>
-          <Link href="/">Home</Link>
+      <div className={styles.right}>
+        <nav className={styles.nav}>
           <Link href="/properties">Properties</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </nav>
 
-            <Link href="/contact" className={styles.contactButton}>
-          Contact us
+        <Link href="/contact" className={styles.cta}>
+          Book Viewing
         </Link>
       </div>
     </header>

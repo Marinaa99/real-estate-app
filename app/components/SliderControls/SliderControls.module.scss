@@ -1,0 +1,18 @@
+@use "../../styles/variables" as *;
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  color: $text;
+
+  button {
+    opacity: 0.6;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}

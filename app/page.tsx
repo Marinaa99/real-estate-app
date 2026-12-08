@@ -1,12 +1,12 @@
-import Image from "next/image";
-import Header from "./components/header/Header";
+import Showcase from "./components/showcase/Showcase";
+import { properties } from "./data/properties";
 
 export default function Home() {
   return (
 
    <main>
-      <h1>Find your perfect property</h1>
+     <Showcase properties={properties}/>
     </main>
 
-  )
+  );
 }

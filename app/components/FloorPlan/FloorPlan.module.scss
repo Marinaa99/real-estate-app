@@ -1,0 +1,39 @@
+@use "../../styles/variables" as *;
+
+.floorPlan {
+  padding: 24px $gutter;
+}
+
+.imageWrap {
+  position: relative; 
+  height: 160px;
+}
+
+.image {
+  object-fit: contain;
+  animation: fadeIn 0.5s ease;
+}
+
+.switcher {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 12px;
+
+  button {
+    padding: 4px 8px;
+    color: $text-muted;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

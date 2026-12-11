@@ -1,0 +1,35 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.partners {
+  @include section;
+  padding-top: calc(#{$section-space} * 0.6);
+  padding-bottom: calc(#{$section-space} * 0.6);
+  border-bottom: 1px solid $line;
+}
+
+.label {
+  @include label;
+  margin: 0 0 32px;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 300;
+  color: $text-muted;
+
+  li {
+    transition: color 0.3s;
+
+    &:hover {
+      color: $text;
+    }
+  }
+}

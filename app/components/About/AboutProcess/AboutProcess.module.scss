@@ -1,0 +1,72 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.process {
+  @include section;
+  border-bottom: 1px solid $line;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid $line;
+}
+
+.step {
+  position: relative;
+  padding-top: 28px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: $text;
+  }
+}
+
+.index {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: $text-muted;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: $text-muted;
+}
+
+@media (max-width: $mobile) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 24px;
+    border-top: none;
+    border-left: 1px solid $line;
+  }
+
+  .step {
+    padding: 0 0 32px;
+
+    &::before {
+      top: 4px;
+      left: -27px;
+    }
+  }
+}

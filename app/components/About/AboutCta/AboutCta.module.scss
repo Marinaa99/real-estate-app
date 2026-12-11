@@ -1,0 +1,45 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.cta {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $section-space $gutter;
+  text-align: center;
+  overflow: hidden;
+
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+}
+
+.bg {
+  object-fit: cover;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  @include label;
+  margin: 0 0 16px;
+}
+
+.title {
+  margin: 0 0 32px;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 300;
+}
+
+.button {
+  @include outline-button;
+}

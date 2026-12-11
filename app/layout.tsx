@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.scss";
 import Header from "./components/Header/Header";
+import BookingProvider from "./components/Booking/BookingProvider/BookingProvider";
 
 
 const inter = Inter({
@@ -23,9 +24,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.variable} suppressHydrationWarning>
-        <Header />
-        {children}
-        </body>
+        <BookingProvider>
+          <Header />
+          {children}
+        </BookingProvider>
+      </body>
     </html>
   );
 }

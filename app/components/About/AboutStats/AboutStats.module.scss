@@ -1,0 +1,44 @@
+@use "../../../styles/variables" as *;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid $line;
+}
+
+.item {
+  padding: 56px 40px;
+  border-right: 1px solid $line;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.number {
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(40px, 4vw, 56px);
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 13px;
+  color: $text-muted;
+}
+
+@media (max-width: $mobile) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .item {
+    padding: 36px $gutter;
+    border-bottom: 1px solid $line;
+
+    &:nth-child(2n) {
+      border-right: none;
+    }
+  }
+}

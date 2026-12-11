@@ -1,0 +1,108 @@
+@use "../../../styles/variables" as *;
+
+.card {
+  display: block;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3a2e25, #1f1813);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.35), transparent 40%);
+    pointer-events: none;
+  }
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+  .card:hover & {
+    transform: scale(1.05);
+  }
+}
+
+.status {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 6px 12px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(26, 20, 16, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid $line;
+}
+
+.index {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  z-index: 1;
+  font-size: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.price {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.location {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: $text-muted;
+}
+
+.meta {
+  display: flex;
+  gap: 16px;
+  padding-top: 14px;
+  font-size: 12px;
+  color: $text-muted;
+  border-top: 1px solid $line;
+}
+
+.more {
+  margin-left: auto;
+  color: $text;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s, transform 0.3s;
+
+  .card:hover &,
+  .card:focus-visible & {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (hover: none) {
+  .more {
+    opacity: 1;
+    transform: none;
+  }
+}

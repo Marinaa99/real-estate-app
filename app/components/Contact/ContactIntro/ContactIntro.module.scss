@@ -1,0 +1,120 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+@use "../../../styles/animations" as *;
+
+.intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: $panel-width 1fr;
+  overflow: hidden;
+}
+
+.bg {
+  object-fit: cover;
+  z-index: 0;
+}
+
+.panel {
+  @include blur-panel;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(#{$header-height} + 40px) 40px 40px;
+}
+
+.label {
+  @include label;
+  @include fade-up;
+  margin: 0 0 16px;
+}
+
+.title {
+  @include fade-up(0.1s);
+  margin: 0 0 24px;
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  @include fade-up(0.2s);
+  margin: 0 0 40px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $text-muted;
+}
+
+.details {
+  @include fade-up(0.3s);
+  margin: 0;
+  border-top: 1px solid $line;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 13px;
+  border-bottom: 1px solid $line;
+
+  dt {
+    color: $text-muted;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.formArea {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(#{$header-height} + 40px) $gutter 40px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.1));
+}
+
+.card {
+  @include fade-up(0.4s);
+  width: 100%;
+  max-width: 560px;
+  padding: 48px;
+  background: rgba(26, 20, 16, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $line;
+}
+
+@media (max-width: $mobile) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    border-right: none;
+  }
+
+  .formArea {
+    padding: 0 $gutter $section-space;
+    background: $bg;
+  }
+
+  .card {
+    padding: 32px 24px;
+  }
+}

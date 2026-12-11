@@ -1,0 +1,58 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+@use "../../../styles/animations" as *;
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 48px;
+  padding: calc(#{$header-height} + #{$section-space}) calc(#{$gutter} * 2.5) 48px;
+  border-bottom: 1px solid $line;
+}
+
+.label {
+  @include label;
+  @include fade-up;
+  margin: 0 0 16px;
+}
+
+.title {
+  @include fade-up(0.1s);
+  margin: 0;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.side {
+  @include fade-up(0.2s);
+  justify-self: end;
+  max-width: 420px;
+}
+
+.text {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $text-muted;
+}
+
+.count {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: $mobile) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: calc(#{$header-height} + 64px) $gutter 40px;
+  }
+
+  .side {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,78 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+@use "../../../styles/animations" as *;
+
+.intro {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: $panel-width 1fr;
+  overflow: hidden;
+}
+
+.bg {
+  object-fit: cover;
+  z-index: 0;
+}
+
+.panel {
+  @include blur-panel;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: $header-height 40px 0;
+}
+
+.label {
+  @include label;
+  margin: 0 0 16px;
+  @include fade-up;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  @include fade-up(0.1s);
+}
+
+.text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $text-muted;
+  @include fade-up(0.2s);
+}
+
+.scroll {
+  margin-top: 40px;
+  font-size: 12px;
+  color: $text-muted;
+  @include fade-up(0.3s);
+}
+
+.caption {
+  position: absolute;
+  right: $gutter;
+  bottom: 24px;
+  z-index: 1;
+  font-size: 12px;
+  color: $text-muted;
+}
+
+@media (max-width: $mobile) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: calc(#{$header-height} + 40px) $gutter 40px;
+    border-right: none;
+  }
+}

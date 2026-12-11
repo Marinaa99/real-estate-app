@@ -5,12 +5,23 @@ import Image from "next/image";
 import type { Property } from "@/app/data/properties";
 import InfoPanel from "../InfoPanel/InfoPanel";
 import SliderControls from "../SliderControls/SliderControls";
+import { useBooking } from "../Booking/BookingProvider/BookingProvider";
 import styles from "./Showcase.module.scss";
 
 export default function Showcase({ properties }: { properties: Property[] }) {
   const [current, setCurrent] = useState(0);
   const total = properties.length;
   const property = properties[current]; 
+
+  const { setActiveProperty } = useBooking();
+
+  useEffect(() => {
+    setActiveProperty(property.slug);
+  }, [property.slug, setActiveProperty]);
+
+  useEffect(() => {
+    return () => setActiveProperty(undefined);
+  }, [setActiveProperty]);
 
   const next = () => setCurrent((i) => (i + 1) % total);
   const prev = () => setCurrent((i) => (i - 1 + total) % total);
@@ -42,12 +53,16 @@ export default function Showcase({ properties }: { properties: Property[] }) {
       <div className={styles.stage}>
         <div className={styles.bottomBar}>
           <span>{property.location}</span>
-          <SliderControls
-            current={current}
-            total={total}
-            onPrev={prev}
-            onNext={next}
-          />
+          {total > 1 ? (
+            <SliderControls
+              current={current}
+              total={total}
+              onPrev={prev}
+              onNext={next}
+            />
+          ) : (
+            <span />
+          )}
           <span className={styles.coords}>{property.coordinates}</span>
         </div>
       </div>

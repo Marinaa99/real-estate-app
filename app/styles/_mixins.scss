@@ -1,0 +1,82 @@
+@use "./variables" as *;
+
+@mixin blur-panel {
+  background: $panel-bg;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-right: 1px solid $line;
+}
+
+@mixin label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $text-muted;
+
+  &::before {
+    content: "•";
+    margin-right: 6px;
+  }
+}
+
+@mixin outline-button {
+  display: inline-block;
+  padding: 14px 34px;
+  font-size: 13px;
+  border: 1px solid $text;
+  transition: background 0.3s, color 0.3s;
+
+  &:hover {
+    background: $text;
+    color: $bg;
+  }
+}
+
+@mixin section {
+  padding: $section-space $gutter * 2.5;
+
+  @media (max-width: $mobile) {
+    padding: calc(#{$section-space} * 0.7) $gutter;
+  }
+}
+
+@mixin field-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+@mixin field-input {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 300;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid $line;
+  border-radius: 0;
+  outline: none;
+  color-scheme: dark;
+  transition: border-color 0.3s;
+
+  &:focus {
+    border-bottom-color: $text;
+  }
+
+  option {
+    background: $bg;
+    color: $text;
+  }
+}
+
+@mixin select-arrow {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 20px;
+  background-image: linear-gradient(45deg, transparent 50%, $text-muted 50%),
+    linear-gradient(135deg, $text-muted 50%, transparent 50%);
+  background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
